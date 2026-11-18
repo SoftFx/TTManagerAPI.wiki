@@ -47,9 +47,10 @@ Console.WriteLine(token.AccessToken);       // v4.local.…
 Console.WriteLine(token.AccessExpiration);  // authoritative UTC expiry
 ```
 
-The requested `Expiration` (milliseconds) is **clamped, never rejected**: any value above the
-maximum yields a token with the maximum lifetime. Always read the real expiry from
-`AccessExpiration`.
+The requested `Expiration` (milliseconds) is **clamped** to the maximum lifetime (300 s): any
+value above the maximum yields a token with the maximum lifetime. `0` means "maximum allowed",
+and an omitted or `null` field is treated as `0`. Negative values are rejected. Always read the
+real expiry from `AccessExpiration`.
 
 ## Creating a token — PowerShell (psTTManApi)
 
